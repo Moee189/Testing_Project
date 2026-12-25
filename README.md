@@ -1,5 +1,7 @@
 # Testing_Project
 
+Team 27
+
 Banking system for the Software Testing term project: a Java back end, three web pages
 (login, client dashboard, admin) and the tests for them.
 
