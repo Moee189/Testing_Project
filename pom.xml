@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>banking</groupId>
+    <artifactId>banking-system</artifactId>
+    <version>1.0</version>
+    <name>Banking System - Software Testing Term Project</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <main.sources>src/main/java</main.sources>
+        <excluded.tags>gui</excluded.tags>
+        <included.tags/>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.13.4</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.55.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>${main.sources}</sourceDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <groups>${included.tags}</groups>
+                    <excludedGroups>${excluded.tags}</excludedGroups>
+                </configuration>
+            </plugin>
+            <!-- Statement and branch coverage: target/site/jacoco/index.html -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.14</version>
+                <executions>
+                    <execution>
+                        <goals><goal>prepare-agent</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals><goal>report</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Mutation testing: mvn test-compile org.pitest:pitest-maven:mutationCoverage -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.31.1</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.3</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <targetClasses>
+                        <param>banking.Account</param>
+                        <param>banking.AccountService</param>
+                        <param>banking.ClientController</param>
+                        <param>banking.CreditScoreService</param>
+                        <param>banking.TransactionProcessor</param>
+                        <param>banking.InputValidator</param>
+                        <param>banking.AdminController</param>
+                        <param>banking.LoginController</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>banking.*Test</param>
+                    </targetTests>
+                    <excludedGroups>
+                        <param>gui</param>
+                    </excludedGroups>
+                    <timestampedReports>false</timestampedReports>
+                </configuration>
+            </plugin>
+            <!-- Run the application: mvn compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <configuration>
+                    <mainClass>banking.BankingServer</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Selenium tests, needs Google Chrome: mvn test -Pgui -->
+        <profile>
+            <id>gui</id>
+            <properties>
+                <included.tags>gui</included.tags>
+                <excluded.tags/>
+            </properties>
+        </profile>
+        <!-- Runs the defect tests against the code as it was given to us: mvn clean test -Poriginal -->
+        <profile>
+            <id>original</id>
+            <properties>
+                <main.sources>original</main.sources>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <testIncludes>
+                                <testInclude>banking/DefectTest.java</testInclude>
+                            </testIncludes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard - Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Admin Dashboard</h1><button id="logoutButton">Logout</button></header>
+<main>
+    <section class="card">
+        <h2>Client Accounts</h2>
+        <div class="scroll">
+            <table>
+                <thead><tr><th>Account Number</th><th>Owner Name</th><th>Current Status</th><th>Actions</th></tr></thead>
+                <tbody id="accounts"></tbody>
+            </table>
+        </div>
+    </section>
+    <div id="notice" class="notice" role="status"></div>
+    <section class="card">
+        <h2>Audit Log</h2>
+        <ul id="log"></ul>
+    </section>
+</main>
+<script src="common.js"></script>
+<script>
+    const actions = [
+        ["Verify", "Verify"],
+        ["Violation", "Suspend"],
+        ["AdminAction", "Close"],
+        ["Appeal", "Appeal"]
+    ];
+
+    function cell(content) {
+        const td = document.createElement("td");
+        td.append(content);
+        return td;
+    }
+
+    function accountRow(account) {
+        const row = document.createElement("tr");
+        row.id = account.number;
+        const status = document.createElement("span");
+        status.className = "status " + account.status;
+        status.textContent = account.status;
+        const buttons = document.createElement("div");
+        buttons.className = "buttons";
+        for (const [trigger, label] of actions) {
+            const button = document.createElement("button");
+            button.textContent = label;
+            button.dataset.trigger = trigger;
+            button.disabled = !account.allowed.includes(trigger);
+            button.addEventListener("click", () => transition(account.number, trigger));
+            buttons.append(button);
+        }
+        row.append(cell(account.number), cell(account.owner), cell(status), cell(buttons));
+        return row;
+    }
+
+    async function refresh() {
+        const { data } = await api("admin/accounts");
+        document.getElementById("accounts").replaceChildren(...data.accounts.map(accountRow));
+        fillList(document.getElementById("log"), data.log.length ? data.log : ["No activity yet."]);
+    }
+
+    async function transition(account, trigger) {
+        const result = await api("admin/transition", { account, trigger });
+        showNotice(result.data.message, result.ok);
+        await refresh();
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", logout);
+    refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef1f5; color: #1f2933; }
+header { background: #12355b; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 20px; margin: 0; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+main.narrow { max-width: 440px; }
+.card { background: white; border: 1px solid #d5dce4; border-radius: 8px; padding: 20px; }
+.card h2 { font-size: 17px; margin: 0 0 14px; }
+label, legend { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+.radio { display: inline-block; font-weight: 400; margin-right: 18px; }
+input[type=text], input[type=password] { width: 100%; padding: 9px; font-size: 15px; border: 1px solid #9aa8b7; border-radius: 5px; }
+button { padding: 9px 16px; font-size: 14px; border: 0; border-radius: 5px; background: #12355b; color: white; cursor: pointer; }
+button:disabled { background: #cbd2d9; color: #616e7c; cursor: not-allowed; }
+header button { background: transparent; border: 1px solid white; }
+.field { margin-bottom: 14px; }
+.error { color: #b42318; font-size: 13px; min-height: 18px; margin-top: 4px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.notice { border-radius: 5px; padding: 11px; background: #f1f4f8; min-height: 42px; }
+.notice.success { background: #dcf5e3; color: #14532d; }
+.notice.failure { background: #fde3e1; color: #8a1c13; }
+.status { display: inline-block; padding: 3px 12px; border-radius: 12px; color: white; font-weight: 600; font-size: 13px; }
+.status.Unverified { background: #5a6775; }
+.status.Verified { background: #17803d; }
+.status.Suspended { background: #c05600; }
+.status.Closed { background: #b91c1c; }
+dl { display: grid; grid-template-columns: 160px 1fr; gap: 10px; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e1e6ec; white-space: nowrap; }
+ul { margin: 0; padding-left: 20px; }

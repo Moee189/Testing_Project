@@ -1,0 +1,4 @@
+$ mvn test   (after refactoring: named constants, isHighValue reused)
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.251 s -- in banking.CreditScoreServiceTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

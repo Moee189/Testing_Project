@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Banking System</h1></header>
+<main class="narrow">
+    <form class="card" id="loginForm" novalidate>
+        <h2>Login</h2>
+        <div class="field">
+            <label for="clientId">Username / Client ID</label>
+            <input type="text" id="clientId" placeholder="ACC-1001" autocomplete="username">
+            <div class="error" id="clientIdError" role="alert"></div>
+        </div>
+        <div class="field">
+            <label for="password">Password / PIN</label>
+            <input type="password" id="password" autocomplete="current-password">
+            <div class="error" id="passwordError" role="alert"></div>
+        </div>
+        <fieldset class="field">
+            <legend>Role</legend>
+            <label class="radio"><input type="radio" name="role" id="roleClient" value="Client"> Client</label>
+            <label class="radio"><input type="radio" name="role" id="roleAdmin" value="Administrator"> Administrator</label>
+            <div class="error" id="roleError" role="alert"></div>
+        </fieldset>
+        <button type="submit" id="loginButton">Login</button>
+        <div class="error" id="formError" role="alert"></div>
+    </form>
+</main>
+<script src="common.js"></script>
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const role = document.querySelector("input[name=role]:checked");
+        const result = await api("login", {
+            clientId: document.getElementById("clientId").value,
+            password: document.getElementById("password").value,
+            role: role ? role.value : ""
+        });
+        const errors = result.data.errors || {};
+        for (const field of ["clientId", "password", "role", "form"]) {
+            document.getElementById(field + "Error").textContent = errors[field] || "";
+        }
+        if (result.ok) {
+            sessionStorage.setItem("token", result.data.token);
+            location.href = result.data.page;
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+$ mvn test   (CreditScoreService does not exist yet)
+[ERROR] COMPILATION ERROR : 
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[22,21] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[28,21] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[29,21] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[38,23] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[58,32] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[64,17] cannot find symbol
+[ERROR] src/test/java/banking/CreditScoreServiceTest.java:[69,21] cannot find symbol

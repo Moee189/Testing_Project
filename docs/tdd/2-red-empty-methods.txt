@@ -1,0 +1,26 @@
+$ mvn test   (empty methods that always return false)
+[ERROR] Tests run: 20, Failures: 14, Errors: 0, Skipped: 0, Time elapsed: 0.253 s <<< FAILURE! -- in banking.CreditScoreServiceTest
+[ERROR] banking.CreditScoreServiceTest.deniedMessageMatchesTheSpecification -- Time elapsed: 0.008 s <<< FAILURE!
+	at banking.CreditScoreServiceTest.deniedMessageMatchesTheSpecification(CreditScoreServiceTest.java:63)
+[ERROR] banking.CreditScoreServiceTest.highValueStartsAboveFiveHundred -- Time elapsed: 0.003 s <<< FAILURE!
+	at banking.CreditScoreServiceTest.highValueStartsAboveFiveHundred(CreditScoreServiceTest.java:70)
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[1] -- Time elapsed: 0.030 s <<< FAILURE!
+	at banking.CreditScoreServiceTest.thresholdAndScore(CreditScoreServiceTest.java:58)
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[2] -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[3] -- Time elapsed: 0.007 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[4] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[7] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[8] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[9] -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.thresholdAndScore(int, double, boolean)[10] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.scoreOutsideRangeThrows(int)[1] -- Time elapsed: 0.005 s <<< FAILURE!
+	at banking.CreditScoreServiceTest.scoreOutsideRangeThrows(CreditScoreServiceTest.java:37)
+[ERROR] banking.CreditScoreServiceTest.scoreOutsideRangeThrows(int)[2] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.scoreOutsideRangeThrows(int)[3] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] banking.CreditScoreServiceTest.scoreOutsideRangeThrows(int)[4] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR]   CreditScoreServiceTest.deniedMessageMatchesTheSpecification:63 expected: <Transaction denied: Credit score below 600 threshold for high-value requests.> but was: <>
+[ERROR]   CreditScoreServiceTest.highValueStartsAboveFiveHundred:70 expected: <true> but was: <false>
+[ERROR]   CreditScoreServiceTest.scoreOutsideRangeThrows:37 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   CreditScoreServiceTest.thresholdAndScore:58 expected: <true> but was: <false>
+[ERROR] Tests run: 20, Failures: 14, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE

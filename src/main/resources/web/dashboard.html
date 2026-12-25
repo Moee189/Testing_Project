@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Client Dashboard - Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Client Dashboard</h1><button id="logoutButton">Logout</button></header>
+<main>
+    <section class="card">
+        <h2>Client Account</h2>
+        <dl>
+            <dt>Client Name</dt><dd id="owner"></dd>
+            <dt>Account Number</dt><dd id="number"></dd>
+            <dt>Current Balance</dt><dd id="balance"></dd>
+            <dt>Account Status</dt><dd><span id="status" class="status"></span></dd>
+        </dl>
+    </section>
+    <section class="card">
+        <h2>Transactions</h2>
+        <div class="field">
+            <label for="amount">Amount ($)</label>
+            <input type="text" id="amount" inputmode="decimal">
+            <div class="error" id="amountError" role="alert"></div>
+        </div>
+        <div class="field">
+            <label for="target">Target Account Number (transfer only)</label>
+            <input type="text" id="target" placeholder="ACC-1002">
+            <div class="error" id="targetError" role="alert"></div>
+        </div>
+        <div class="buttons">
+            <button id="depositButton" data-type="deposit" disabled>Deposit</button>
+            <button id="withdrawButton" data-type="withdraw" disabled>Withdraw</button>
+            <button id="transferButton" data-type="transfer" disabled>Transfer</button>
+            <button id="statementButton">View Statement</button>
+        </div>
+    </section>
+    <div id="notice" class="notice" role="status"></div>
+    <section class="card" id="statementCard" hidden>
+        <h2>Statement</h2>
+        <ul id="statement"></ul>
+    </section>
+</main>
+<script src="common.js"></script>
+<script>
+    const field = id => document.getElementById(id);
+
+    // Which buttons work in which state
+    const enabledButtons = {
+        Unverified: [],
+        Verified: ["deposit", "withdraw", "transfer"],
+        Suspended: ["deposit"],
+        Closed: []
+    };
+
+    async function refresh() {
+        const account = (await api("account")).data;
+        for (const id of ["owner", "number", "balance", "status"]) {
+            field(id).textContent = account[id];
+        }
+        field("status").className = "status " + account.status;
+        for (const button of document.querySelectorAll("button[data-type]")) {
+            button.disabled = !enabledButtons[account.status].includes(button.dataset.type);
+        }
+        fillList(field("statement"), account.statement.length ? account.statement : ["No transactions yet."]);
+    }
+
+    function checkAmount(text) {
+        if (text === "") return "Amount is required.";
+        if (!/^-?[0-9]{1,9}(\.[0-9]+)?$/.test(text)) return "Amount must be a number.";
+        if (Number(text) <= 0) return "Amount must be greater than zero.";
+        if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(text)) return "Amount can have at most 2 decimal places.";
+        return "";
+    }
+
+    function checkTarget(text) {
+        if (text === "") return "Target account number is required.";
+        if (!/^ACC-[0-9]{4}$/.test(text)) return "Invalid format. Expected format: ACC-XXXX.";
+        return "";
+    }
+
+    async function submit(type) {
+        const amount = field("amount").value.trim();
+        const target = field("target").value.trim();
+        const amountError = checkAmount(amount);
+        const targetError = type === "transfer" ? checkTarget(target) : "";
+        field("amountError").textContent = amountError;
+        field("targetError").textContent = targetError;
+        if (amountError || targetError) {
+            return;
+        }
+        const result = await api("transaction", { type, amount, target });
+        showNotice(result.data.message, result.ok);
+        if (result.ok) {
+            field("amount").value = "";
+        }
+        await refresh();
+    }
+
+    for (const button of document.querySelectorAll("button[data-type]")) {
+        button.addEventListener("click", () => submit(button.dataset.type));
+    }
+    field("statementButton").addEventListener("click", () => {
+        field("statementCard").hidden = !field("statementCard").hidden;
+    });
+    field("logoutButton").addEventListener("click", logout);
+
+    refresh();
+    setInterval(refresh, 1000); // picks up status changes made by the admin
+</script>
+</body>
+</html>
